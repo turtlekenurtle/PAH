@@ -108,7 +108,7 @@
     "make-dir": "^4.0.0",
     "material-icons": "^1.13.14",
     "mime-types": "^2.1.35",
-    "minimatch": "11.0.21",
+    "minimatch": "11.0.22",
     "path-browserify": "^1.0.1",
     "path-to-regexp": "^8.2.0",
     "parse5": "8.1.1",
