@@ -1,0 +1,14 @@
+# Initial CA package bootstrap. APT transport is HTTP only for this first
+# transaction; Debian InRelease signatures and package hashes remain verified
+# by the image's installed Debian archive keyring.
+Types: deb
+URIs: http://snapshot.debian.org/archive/debian/20261216T000000Z/
+Suites: trixie trixie-updates
+Components: main
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: http://snapshot.debian.org/archive/debian-security/20261216T000000Z/
+Suites: trixie-security
+Components: main
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg

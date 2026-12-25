@@ -1,0 +1,29 @@
+{
+  "include": ["src/**/*.ts"],
+  "compilerOptions": {
+    "target": "es2021",
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "outDir": "dist",
+    "declaration": true,
+    "esModuleInterop": true,
+    "moduleResolution": "bundler",
+    "sourceMap": true,
+    "inlineSources": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "typeRoots": [
+      "node_modules/@types",
+      "src/types"
+    ],
+    "paths": {
+      "argv-split": ["./src/types/argv-split"]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "src/types/**",
+    "src/browse/web/**/*"
+  ]
+}

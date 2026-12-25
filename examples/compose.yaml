@@ -1,0 +1,75 @@
+name: pah
+services:
+  pah:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: ${PAH_IMAGE:-pah:3.9.1-local}
+    init: true
+    restart: "no"
+    stop_signal: SIGTERM
+    stop_grace_period: 2m
+    user: "${PAH_UID:?Set a non-root numeric UID}:${PAH_GID:?Set a non-root numeric GID}"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    cpus: 2.0
+    mem_limit: 2g
+    ports:
+      - "127.0.0.1:${PAH_PORT:-3010}:${PAH_PORT:-3010}"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - umask 077; exec node /app/bin/patreon-dl-server.js "$$@"
+      - pah-entrypoint
+    command: ["--data-dir", "/archive", "--port", "${PAH_PORT:-3010}"]
+    volumes:
+      - type: bind
+        source: ${PAH_ARCHIVE_DIR:?Set an existing dedicated archive directory}
+        target: /archive
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PAH_STATE_DIR:?Set an existing persistent state directory}
+        target: /archive/.patreon-dl
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PAH_COOKIE_FILE:?Set an existing protected cookie file}
+        target: /run/secrets/patreon-cookie
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      PAH_COOKIE_FILE: /run/secrets/patreon-cookie
+      PAH_BIND_ADDRESS: 0.0.0.0
+      PAH_EXTERNAL_ORIGIN: ${PAH_EXTERNAL_ORIGIN:-}
+      PAH_PORT: ${PAH_PORT:-3010}
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777
+    networks:
+      - pah-private
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "const n=require('node:net');const s=n.connect(Number(process.env.PAH_PORT||3010),'127.0.0.1');s.setTimeout(1500);s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));s.on('timeout',()=>process.exit(1));"
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "5"
+networks:
+  pah-private:
+    driver: bridge
+    enable_ipv6: false
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"

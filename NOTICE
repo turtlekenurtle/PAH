@@ -1,0 +1,58 @@
+PAH 3.9.1 is an independent derivative of `patreon-dl` 3.9.0 by Patrick
+Kan and the upstream contributors. Upstream source and its MIT license notice
+are preserved in `LICENSE-MIT-UPSTREAM`. Upstream project:
+https://github.com/patrickkfkan/patreon-dl. PAH modifications are maintained
+separately; this notice does not imply affiliation with Patreon or endorsement
+by the upstream authors.
+
+The combined PAH work is distributed under GNU GPL version 3 only
+(`GPL-3.0-only`). The complete license is in `LICENSE`. Third-party packages
+retain their own license terms and notices; see the complete lockfile-based
+inventory in `THIRD-PARTY-LICENSES.md`. When building or conveying binaries,
+retain the notices supplied with every redistributed dependency and provide
+the Corresponding Source required by GPLv3. This source export does not claim
+to be the source provenance for the separately accepted production image.
+
+Frontend and bundled dependency attributions
+---------------------------------------------
+
+LightGallery 2.8.3 (https://www.lightgalleryjs.com/ and
+https://github.com/sachinchoolur/lightGallery) is distributed under GPLv3
+terms. The vendor's licensing page permits use by projects distributed under
+GPLv3-compatible terms:
+https://www.lightgalleryjs.com/docs/license/ . The package is included by
+`package-lock.json`; preserve the vendor's notices when redistributing its
+source or bundled files.
+
+Bootstrap (https://github.com/twbs/bootstrap) is MIT licensed; copyright
+notice: Copyright (c) 2011–2025 The Bootstrap Authors.
+
+Bootswatch (https://github.com/thomaspark/bootswatch) is MIT licensed;
+copyright notice: Copyright (c) 2013 Thomas Park.
+
+Material Icons (https://github.com/marella/material-icons) declares
+Apache-2.0. Preserve the Apache license and any applicable notices distributed
+with its package and font assets.
+
+Slick Carousel (https://github.com/kenwheeler/slick) is MIT licensed;
+the package notice states: Copyright (c) 2013-2016.
+
+Bottleneck (https://github.com/SGrondin/bottleneck) 2.19.5 declares MIT;
+copyright notice: Copyright (c) 2014 Simon Grondin.
+
+fast-copy (https://github.com/planttheidea/fast-copy) 3.1.0 declares MIT;
+copyright notice: Copyright (c) 2018 Tony Quetano.
+
+argv-split (https://github.com/75lb/argv-split) 3.2.1 declares MIT;
+copyright notice: Copyright (c) 2013 kaelzhang and contributors.
+
+deep-freeze (https://www.npmjs.com/package/deep-freeze) 0.0.1 declares
+public-domain terms and attributes its implementation in part to the MDN
+`Object.freeze` example. Preserve the package's public-domain and MDN
+attribution text when redistributing its source.
+
+The inventory records each locked package path, version, scope, declared
+license expression, and whether a package-root license/notice file was
+observed. It does not replace review of the actual terms in the corresponding
+package. Source distributions should retain dependency-provided license and
+NOTICE files; do not strip them when packaging a built application.

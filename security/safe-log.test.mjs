@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {safeLog,registerLogSecret} from '../src/utils/logging/SafeLog.ts';
+registerLogSecret('session_id=synthetic-secret; other=another-secret');
+test('redacts whole cookie and individual values',()=>{assert.doesNotMatch(safeLog('session_id=synthetic-secret; other=another-secret'),/synthetic-secret|another-secret/);assert.doesNotMatch(safeLog('value synthetic-secret'),/synthetic-secret/);});
+test('redacts signed URLs including paths',()=>assert.equal(safeLog('download https://cdn.example/private-token?sig=abc'), 'download [URL REDACTED]'));
+test('redacts authorization header',()=>assert.equal(safeLog('Authorization: Bearer token'), '[HEADER REDACTED]'));
+test('does not inspect hostile objects',()=>assert.equal(safeLog({get secret(){throw Error('getter executed')}}),'[structured diagnostic omitted]'));
+test('removes terminal control characters',()=>assert.equal(safeLog('a\x1b\nb'),'a  b'));
+test('limits output',()=>assert.equal(safeLog('x'.repeat(9000)).length,8192));
